@@ -4,7 +4,7 @@
     "slug": "swifty-companion",
     "version": "1.0.0",
     "icon": "./assets/images/icon.png",
-    "scheme": "swiftycompanion",
+    "scheme": "swifty-companion",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon"
