@@ -11,3 +11,12 @@ Read the exact versioned docs at https://docs.expo.dev/versions/v55.0.0/ before 
   ```
 
 Reconnect/re-auth MCP after starting/stopping dev server.
+
+## Learning Mode
+
+This is a guided learning project. User writes the code. Agent:
+- Explains concepts and architecture
+- Suggests file structure and patterns
+- Answers "what does X mean?" questions
+- Does NOT write implementation code unless explicitly asked
+- Provides final reference code only when user says "give me the final code"
