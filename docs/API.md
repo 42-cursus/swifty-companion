@@ -9,7 +9,7 @@ Base: `https://api.intra.42.fr`
 ### 1. Authorize
 
 ```
-GET https://api.intra.42.fr/oauth/authorize?client_id=<UID>&redirect_uri=swiftycompanion://oauth&response_type=code&scope=public%20projects
+GET https://api.intra.42.fr/oauth/authorize?client_id=<UID>&redirect_uri=swifty-companion://oauth&response_type=code&scope=public%20projects
 ```
 
 Redirects user to 42 login. On success, redirects back to `swiftycompanion://oauth?code=<AUTH_CODE>&state=<STATE>`.
