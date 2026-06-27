@@ -5,7 +5,6 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 export default function RootLayout() {
   const [loaded] = useFonts({
     Worldstar: require("@/assets/fonts/Worldstar.ttf"),
-    AppleGaramond: require("@/assets/fonts/AppleGaramond-Bold.ttf"),
   });
 
   if (!loaded) return null;
