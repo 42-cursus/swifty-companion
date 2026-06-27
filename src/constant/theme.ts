@@ -42,10 +42,8 @@ export const FontSizes = {
   xlarge: 40,
   xxlarge: 48,
 } as const;
-
+// 
 export const FontFamily = {
-  regular: "AppleGaramond",
-  bold: "AppleGaramond-Bold",
-  italic: "AppleGaramond-Italic",
-  light: "AppleGaramond-Light",
+  bold: "Worldstar",
+  apple: "AppleGaramond",
 } as const;
