@@ -1,4 +1,11 @@
-import { Pressable, Text, View, StyleSheet } from "react-native";
+import {
+  Pressable,
+  Text,
+  View,
+  StyleSheet,
+  type ViewStyle,
+  type TextStyle,
+} from "react-native";
 import { Image, ImageSource } from "expo-image";
 import { BorderRadius, colors, FontSizes, Spacing } from "@/constant/theme";
 
@@ -11,27 +18,21 @@ type Props = {
   iconSource?: ImageSource | number | string;
 };
 
-const variantStyles: Record<Variant, { button: object; label: object }> = {
-  filled: {
-    button: {
-      backgroundColor: colors.text,
-      borderWidth: 0,
+const variantStyles: Record<Variant, { button: ViewStyle; label: TextStyle }> =
+  {
+    filled: {
+      button: { backgroundColor: colors.text, borderWidth: 0 },
+      label: { color: colors.background },
     },
-    label: {
-      color: colors.background,
+    outline: {
+      button: {
+        backgroundColor: "transparent",
+        borderWidth: 1,
+        borderColor: colors.border,
+      },
+      label: { color: colors.text },
     },
-  },
-  outline: {
-    button: {
-      backgroundColor: "transparent",
-      borderWidth: 1,
-      borderColor: colors.border,
-    },
-    label: {
-      color: colors.text,
-    },
-  },
-};
+  };
 
 export function AppButton({
   label,
@@ -57,7 +58,7 @@ export function AppButton({
             style={styles.iconImage}
             contentFit="contain"
             transition={100}
-            tintColor={v.label.color}
+            tintColor={v.label.color as string}
           />
         </View>
       ) : (
