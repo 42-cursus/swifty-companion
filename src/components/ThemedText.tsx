@@ -11,15 +11,13 @@ const variantStyles: Record<Variant, object> = {
   title: {
     fontFamily: FontFamily.bold,
     fontSize: FontSizes.xxlarge,
-    letterSpacing: 1,
     textAlign: "center",
     color: colors.text,
   },
   subtitle: {
-    // fontFamily: FontFamily.light,
     fontSize: 34,
     color: colors.text,
-    letterSpacing: 0.37,
+    // letterSpacing: 0.37,
   },
   caption: {
     fontSize: FontSizes.xsmall,
