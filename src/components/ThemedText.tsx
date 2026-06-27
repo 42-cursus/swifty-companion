@@ -1,7 +1,7 @@
 import { Text, TextProps, StyleSheet } from "react-native";
 import { colors, FontFamily, FontSizes } from "@/constant/theme";
 
-type Variant = "title" | "subtitle" | "caption" | "buttonLabel";
+type Variant = "title" | "subtitle" | "caption";
 
 type Props = TextProps & {
   variant: Variant;
@@ -24,12 +24,6 @@ const variantStyles: Record<Variant, object> = {
   caption: {
     fontSize: FontSizes.xsmall,
     color: colors.textMuted,
-  },
-  buttonLabel: {
-    fontFamily: FontFamily.bold,
-    fontSize: 17,
-    letterSpacing: -0.43,
-    color: "#fff",
   },
 };
 
