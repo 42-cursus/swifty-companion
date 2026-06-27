@@ -1,12 +1,6 @@
 import { Pressable, Text, View, StyleSheet } from "react-native";
 import { Image, ImageSource } from "expo-image";
-import {
-  BorderRadius,
-  colors,
-  FontFamily,
-  FontSizes,
-  Spacing,
-} from "@/constant/theme";
+import { BorderRadius, colors, FontSizes, Spacing } from "@/constant/theme";
 
 type Variant = "filled" | "outline";
 

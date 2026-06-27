@@ -1,4 +1,4 @@
-import { Text, TextProps, StyleSheet } from "react-native";
+import { Text, TextProps } from "react-native";
 import { colors, FontFamily, FontSizes } from "@/constant/theme";
 
 type Variant = "title" | "subtitle" | "caption";
