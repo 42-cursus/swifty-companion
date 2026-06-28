@@ -169,12 +169,12 @@ async function exchangeCode(code: string) {
 
 ### 1.3 Verify Phase 1
 
-- [ ] App shows login screen on first launch
-- [ ] Tapping login opens 42's login page in browser
-- [ ] After login, redirects back to app
-- [ ] Token saved in SecureStore (log it to verify)
-- [ ] App navigates to tabs screen
-- [ ] Relaunching app skips login (token still valid)
+- [x] App shows login screen on first launch
+- [x] Tapping login opens 42's login page in browser
+- [x] After login, redirects back to app
+- [x] Token saved in SecureStore (log it to verify)
+- [x] App navigates to tabs screen
+- [x] Relaunching app skips login (token still valid)
 
 ---
 
@@ -268,7 +268,7 @@ interface ProjectUser {
 
 ### 2.3 Verify Phase 2
 
-- [ ] `fetchMe()` returns real user data
+- [x] `fetchMe()` returns real user data
 - [ ] `fetchUser('someLogin')` works for other users
 - [ ] 404 on bad login throws `NotFoundError`
 - [ ] Network offline throws a catchable error
