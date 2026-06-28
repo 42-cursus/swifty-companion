@@ -1,5 +1,5 @@
-import { View } from "react-native";
+import { Stack } from "expo-router";
 
 export default function SearchLayout() {
-  return <View />;
+  return <Stack />;
 }
