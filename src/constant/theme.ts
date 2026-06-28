@@ -6,7 +6,14 @@ export const colors = {
   text: "#141414",
   textMuted: "#4f4f4f",
 
-  primary: "#ff8c61",
+  primary: "#ff7441",
+  primaryDark: "#280b00",
+  alice: "#e8eff2",
+  aliceDark: "#bfcacc",
+  eerie: "#161a1c",
+
+  green: "#2e7d32",
+  red: "#d9534f",
 
   weatherSun: "#f9c343",
   weatherCloud: "#cfcbc4",
