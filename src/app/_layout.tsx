@@ -1,18 +1,44 @@
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
-import { ActivityIndicator, View } from "react-native";
-import { SafeAreaProvider } from "react-native-safe-area-context";
+import {
+  ActivityIndicator,
+  View,
+  Text,
+  StyleSheet,
+  Platform,
+} from "react-native";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { SessionProvider, useSession } from "@/ctx";
+import { FontSizes, Spacing } from "@/constant/theme";
+import { ThemedText } from "@/components/ThemedText";
+
+function WebBlocker() {
+  return (
+    <SafeAreaView style={styles.web}>
+      <ThemedText style={{ fontWeight: "bold" }} variant={"title"}>
+        Mobile only
+      </ThemedText>
+      <ThemedText style={{ fontSize: FontSizes.small }} variant={"caption"}>
+        Swifty Companion is an Android app. Run on a device or emulator:
+      </ThemedText>
+      <Text style={{ fontFamily: "monospace" }}>vpr android</Text>
+    </SafeAreaView>
+  );
+}
 
 export default function RootLayout() {
   const [loaded] = useFonts({
     Worldstar: require("@/assets/fonts/Worldstar.ttf"),
   });
 
+  if (Platform.OS === "web") return <WebBlocker />;
+
   if (!loaded) {
     return (
       <SafeAreaProvider>
-        <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+        <View
+          style={{ flex: 1, justifyContent: "center", alignItems: "center" }}
+        >
           <ActivityIndicator />
         </View>
       </SafeAreaProvider>
@@ -53,3 +79,12 @@ function RootNavigator() {
     </Stack>
   );
 }
+
+const styles = StyleSheet.create({
+  web: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    gap: Spacing.four,
+  },
+});
