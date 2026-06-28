@@ -1,10 +1,10 @@
 export const colors = {
-  background: "#ffffff",
-  backgroundLight: "#f5f5f5",
-  backgroundDark: "#e8e8e8",
+  background: "#e8e5e0",
+  backgroundLight: "#f7f6f5",
+  backgroundDark: "#dddcda",
   border: "#bfb8a2",
-  text: "#141414",
-  textMuted: "#4f4f4f",
+  text: "#0e0d0c",
+  textMuted: "#3d3c3b",
 
   primary: "#ff7441",
   primaryDark: "#280b00",
@@ -14,13 +14,6 @@ export const colors = {
 
   green: "#2e7d32",
   red: "#d9534f",
-
-  weatherSun: "#f9c343",
-  weatherCloud: "#cfcbc4",
-  weatherRain: "#92cbff",
-  weatherSnow: "#cccccc",
-  weatherStorm: "#ffa0a8",
-  weatherNight: "#f0adff",
 } as const;
 
 export const Spacing = {
