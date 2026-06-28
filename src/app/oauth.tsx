@@ -1,11 +1,8 @@
 import { useEffect, useState } from "react";
-import * as WebBrowser from "expo-web-browser";
 import * as AuthSession from "expo-auth-session";
 import { useLocalSearchParams } from "expo-router";
 import { ActivityIndicator, View, Text, StyleSheet } from "react-native";
 import { useSession } from "@/ctx";
-
-WebBrowser.maybeCompleteAuthSession();
 
 const discovery = {
   authorizationEndpoint: "https://api.intra.42.fr/oauth/authorize",
@@ -67,7 +64,12 @@ export default function OAuthCallback() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: "center", alignItems: "center", gap: 12 },
+  container: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    gap: 12,
+  },
   text: { fontSize: 16, color: "#4f4f4f" },
   error: { fontSize: 16, color: "#d9534f" },
 });
