@@ -1,12 +1,10 @@
 import { useEffect, useState } from "react";
 import * as AuthSession from "expo-auth-session";
 import { useLocalSearchParams, router } from "expo-router";
-import { ActivityIndicator, View, StyleSheet } from "react-native";
 import { useSession } from "@/ctx";
-import { AppButton } from "@/components/AppButton";
-import { FontSizes, Spacing } from "@/constant/theme";
-import { ThemedText } from "@/components/ThemedText";
 import { API_BASE } from "@/constant/settings";
+import AppLoading from "@/components/AppLoading";
+import AppError from "@/components/AppError";
 
 const discovery = {
   authorizationEndpoint: `${API_BASE}/oauth/authorize`,
@@ -53,42 +51,14 @@ export default function OAuthCallback() {
 
   if (error) {
     return (
-      <View style={styles.container}>
-        <ThemedText style={{ fontWeight: "bold" }} variant={"subtitle"}>
-          Sign-in failed
-        </ThemedText>
-        <ThemedText variant={"caption"}>{error}</ThemedText>
-
-        <AppButton
-          variant="outline"
-          symbol={{
-            ios: "arrow.left",
-            android: "arrow_back",
-          }}
-          label="Back to login"
-          onPress={() => router.replace("/login")}
-          style={{ marginTop: Spacing.three }}
-        />
-      </View>
+      <AppError
+        title="Sign-in failed"
+        error={error}
+        label="Back to login"
+        onPress={() => router.replace("/login")}
+      />
     );
   }
 
-  return (
-    <View style={styles.container}>
-      <ActivityIndicator size="large" />
-      <ThemedText style={{ fontSize: FontSizes.medium }} variant={"subtitle"}>
-        Signing in…
-      </ThemedText>
-    </View>
-  );
+  return <AppLoading text="Signing in…" />;
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    gap: Spacing.two,
-    padding: Spacing.four,
-  },
-});
