@@ -65,7 +65,7 @@ export function AppButton({
           <SymbolView
             name={symbol}
             tintColor={iconColor}
-            size={FontSizes.small}
+            size={FontSizes.medium}
           />
         </View>
       ) : iconSource ? (
