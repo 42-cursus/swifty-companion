@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
 import * as AuthSession from "expo-auth-session";
-import { useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams, router } from "expo-router";
 import { ActivityIndicator, View, Text, StyleSheet } from "react-native";
 import { useSession } from "@/ctx";
+import { AppButton } from "@/components/AppButton";
+import { colors, Spacing } from "@/constant/theme";
+import { ThemedText } from "@/components/ThemedText";
 
 const discovery = {
   authorizationEndpoint: "https://api.intra.42.fr/oauth/authorize",
@@ -50,14 +53,28 @@ export default function OAuthCallback() {
   if (error) {
     return (
       <View style={styles.container}>
-        <Text style={styles.error}>{error}</Text>
+        <ThemedText style={{ fontWeight: "bold" }} variant={"subtitle"}>
+          Sign-in failed
+        </ThemedText>
+        <ThemedText variant={"caption"}>{error}</ThemedText>
+
+        <AppButton
+          variant="outline"
+          symbol={{
+            ios: "arrow.left",
+            android: "arrow_back",
+          }}
+          label="Back to login"
+          onPress={() => router.replace("/login")}
+          style={{ marginTop: Spacing.three }}
+        />
       </View>
     );
   }
 
   return (
     <View style={styles.container}>
-      <ActivityIndicator />
+      <ActivityIndicator size="large" />
       <Text style={styles.text}>Signing in…</Text>
     </View>
   );
@@ -68,8 +85,9 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    gap: 12,
+    gap: Spacing.two,
+    padding: Spacing.four,
   },
-  text: { fontSize: 16, color: "#4f4f4f" },
-  error: { fontSize: 16, color: "#d9534f" },
+
+  text: { fontSize: 16, color: colors.textMuted },
 });
