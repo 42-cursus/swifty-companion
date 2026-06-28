@@ -6,6 +6,7 @@ import { BorderRadius, colors, Spacing } from "@/constant/theme";
 import { Image } from "expo-image";
 import { View, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { API_BASE } from "@/constant/settings";
 
 const redirectUri = AuthSession.makeRedirectUri({
   scheme: "swifty-companion",
@@ -13,7 +14,7 @@ const redirectUri = AuthSession.makeRedirectUri({
 });
 
 const authUrl =
-  `https://api.intra.42.fr/oauth/authorize` +
+  `${API_BASE}/oauth/authorize` +
   `?client_id=${process.env.EXPO_PUBLIC_42_CLIENT_ID}` +
   `&redirect_uri=${encodeURIComponent(redirectUri)}` +
   `&response_type=code` +

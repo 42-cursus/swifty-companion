@@ -6,10 +6,11 @@ import { useSession } from "@/ctx";
 import { AppButton } from "@/components/AppButton";
 import { FontSizes, Spacing } from "@/constant/theme";
 import { ThemedText } from "@/components/ThemedText";
+import { API_BASE } from "@/constant/settings";
 
 const discovery = {
-  authorizationEndpoint: "https://api.intra.42.fr/oauth/authorize",
-  tokenEndpoint: "https://api.intra.42.fr/oauth/token",
+  authorizationEndpoint: `${API_BASE}/oauth/authorize`,
+  tokenEndpoint: `${API_BASE}/oauth/token`,
 };
 
 const redirectUri = AuthSession.makeRedirectUri({
