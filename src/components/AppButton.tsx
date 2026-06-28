@@ -7,15 +7,20 @@ import {
   type TextStyle,
 } from "react-native";
 import { Image, ImageSource } from "expo-image";
+import { SymbolView, type SymbolViewProps } from "expo-symbols";
 import { BorderRadius, colors, FontSizes, Spacing } from "@/constant/theme";
 
 type Variant = "filled" | "outline";
+
+type IconName = SymbolViewProps["name"];
 
 type Props = {
   label: string;
   onPress: () => void;
   variant?: Variant;
   iconSource?: ImageSource | number | string;
+  symbol?: IconName;
+  style?: ViewStyle;
 };
 
 const variantStyles: Record<Variant, { button: ViewStyle; label: TextStyle }> =
@@ -39,8 +44,11 @@ export function AppButton({
   onPress,
   variant = "filled",
   iconSource,
+  symbol,
+  style,
 }: Props) {
   const v = variantStyles[variant];
+  const iconColor = v.label.color as string;
 
   return (
     <Pressable
@@ -49,16 +57,25 @@ export function AppButton({
         styles.base,
         v.button,
         pressed && styles.pressed,
+        style,
       ]}
     >
-      {iconSource ? (
+      {symbol ? (
+        <View style={styles.iconBox}>
+          <SymbolView
+            name={symbol}
+            tintColor={iconColor}
+            size={FontSizes.small}
+          />
+        </View>
+      ) : iconSource ? (
         <View style={styles.iconBox}>
           <Image
             source={iconSource}
             style={styles.iconImage}
             contentFit="contain"
             transition={100}
-            tintColor={v.label.color as string}
+            tintColor={iconColor}
           />
         </View>
       ) : (
