@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import * as AuthSession from "expo-auth-session";
 import { useLocalSearchParams, router } from "expo-router";
-import { ActivityIndicator, View, Text, StyleSheet } from "react-native";
+import { ActivityIndicator, View, StyleSheet } from "react-native";
 import { useSession } from "@/ctx";
 import { AppButton } from "@/components/AppButton";
-import { colors, Spacing } from "@/constant/theme";
+import { FontSizes, Spacing } from "@/constant/theme";
 import { ThemedText } from "@/components/ThemedText";
 
 const discovery = {
@@ -75,7 +75,9 @@ export default function OAuthCallback() {
   return (
     <View style={styles.container}>
       <ActivityIndicator size="large" />
-      <Text style={styles.text}>Signing in…</Text>
+      <ThemedText style={{ fontSize: FontSizes.medium }} variant={"subtitle"}>
+        Signing in…
+      </ThemedText>
     </View>
   );
 }
@@ -88,6 +90,4 @@ const styles = StyleSheet.create({
     gap: Spacing.two,
     padding: Spacing.four,
   },
-
-  text: { fontSize: 16, color: colors.textMuted },
 });
