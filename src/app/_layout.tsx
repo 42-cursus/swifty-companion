@@ -18,7 +18,7 @@ function WebBlocker() {
       <ThemedText style={{ fontWeight: "bold" }} variant={"title"}>
         Mobile only
       </ThemedText>
-      <ThemedText style={{ fontSize: FontSizes.small }} variant={"caption"}>
+      <ThemedText variant={"caption"}>
         Swifty Companion is an Android app. Run on a device or emulator:
       </ThemedText>
       <Text style={{ fontFamily: "monospace" }}>vpr android</Text>

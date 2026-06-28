@@ -24,7 +24,7 @@ const variantStyles: Record<Variant, object> = {
     color: colors.text,
   },
   caption: {
-    fontSize: FontSizes.xsmall,
+    fontSize: FontSizes.small,
     color: colors.textMuted,
   },
 };
