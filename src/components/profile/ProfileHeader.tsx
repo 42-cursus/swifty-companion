@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet } from "react-native";
+import { View, StyleSheet } from "react-native";
 import { Image } from "expo-image";
 import { colors, Spacing, BorderRadius, FontSizes } from "@/constant/theme";
 import type { User } from "@/types/user";

@@ -1,15 +1,9 @@
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
-import {
-  ActivityIndicator,
-  View,
-  Text,
-  StyleSheet,
-  Platform,
-} from "react-native";
+import { ActivityIndicator, View, StyleSheet, Platform } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { SessionProvider, useSession } from "@/ctx";
-import { FontSizes, Spacing } from "@/constant/theme";
+import { Spacing } from "@/constant/theme";
 import { ThemedText } from "@/components/ThemedText";
 
 function WebBlocker() {
