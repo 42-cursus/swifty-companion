@@ -15,7 +15,7 @@ function WebBlocker() {
       <ThemedText variant={"caption"}>
         Swifty Companion is an Android app. Run on a device or emulator:
       </ThemedText>
-      <Text style={{ fontFamily: "monospace" }}>vpr android</Text>
+      <ThemedText variant={"mono"}>vpr android</ThemedText>
     </SafeAreaView>
   );
 }
