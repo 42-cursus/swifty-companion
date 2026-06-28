@@ -7,8 +7,6 @@ import { Image } from "expo-image";
 import { View, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-WebBrowser.maybeCompleteAuthSession();
-
 const redirectUri = AuthSession.makeRedirectUri({
   scheme: "swifty-companion",
   path: "oauth",
