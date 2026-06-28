@@ -1,7 +1,7 @@
 import { Text, TextProps } from "react-native";
 import { colors, FontFamily, FontSizes } from "@/constant/theme";
 
-type Variant = "title" | "subtitle" | "caption";
+type Variant = "title" | "subtitle" | "body" | "caption";
 
 type Props = TextProps & {
   variant: Variant;
@@ -18,6 +18,10 @@ const variantStyles: Record<Variant, object> = {
     fontSize: 34,
     color: colors.text,
     // letterSpacing: 0.37,
+  },
+  body: {
+    fontSize: FontSizes.medium,
+    color: colors.text,
   },
   caption: {
     fontSize: FontSizes.xsmall,
