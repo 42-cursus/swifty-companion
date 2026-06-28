@@ -48,7 +48,7 @@ export default function OAuthCallback() {
         setError(err instanceof Error ? err.message : "Token exchange failed");
       }
     })();
-  }, [code]);
+  }, [code, signIn]);
 
   if (error) {
     return (
