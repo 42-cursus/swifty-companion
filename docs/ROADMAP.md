@@ -176,6 +176,8 @@ async function exchangeCode(code: string) {
 - [x] App navigates to tabs screen
 - [x] Relaunching app skips login (token still valid)
 
+`adb shell am start -a android.intent.action.VIEW -d "swifty-companion://oauth?code=fakecode`
+
 ---
 
 ## Phase 2 — API Layer & Real Data
