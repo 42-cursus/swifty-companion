@@ -8,35 +8,13 @@ Each phase has: **Goal**, **Concepts**, **Steps**, **Verify**.
 
 ## Phase 0 — Fix Bugs & Cleanup
 
-### 0.1 Fix `(tabs)/_layout.tsx`
-
-Current code is broken:
-```tsx
-export default function TabLayout({}: TabLayoutProps = {}) {
-  return;                              // ← BUG: returns undefined
-  <NativeTabs>                         // ← never reached
-    ...
-    <NativeTabs.Trigger name="settings">  // ← BUG: no settings.tsx exists
-```
-
-**Fix:**
-- Remove the bare `return;`
-- Change `name="settings"` → `name="search"` (matches the `search/` folder)
-- Remove the `LoginProps` type and `styles` if unused
-
-### 0.2 Delete `example/` folder
+### 0.1 Delete `example/` folder
 
 Leftover from `create-expo-app`. Dead weight:
+
 ```sh
 rm -rf example/
 ```
-
-### 0.3 Verify app still runs
-
-```sh
-npm run android
-```
-Should still see tabs. Now `search` tab should work too.
 
 ---
 
@@ -45,6 +23,7 @@ Should still see tabs. Now `search` tab should work too.
 **Goal:** User taps "Login with 42" → browser opens → logs in → token saved → app navigates to tabs.
 
 **Concepts you'll learn:**
+
 - OAuth2 authorization code flow
 - Deep linking (app catches `swifty-companion://oauth?code=...`)
 - PKCE (Proof Key for Code Exchange)
@@ -56,6 +35,7 @@ Should still see tabs. Now `search` tab should work too.
 Token storage helpers wrapping `expo-secure-store`.
 
 **Functions to write:**
+
 ```ts
 // Save token + expiry
 saveToken(accessToken: string, expiresAt: number): Promise<void>
@@ -68,6 +48,7 @@ clearToken(): Promise<void>
 ```
 
 **Concepts:**
+
 - `SecureStore.setItemAsync(key, value)` / `getItemAsync(key)`
 - Keys can have `.`, `-`, `_` — use something like `42_access_token`
 - Store `expires_at` as a separate key or JSON object with both
@@ -78,6 +59,7 @@ clearToken(): Promise<void>
 The login screen. Replaces the current placeholder.
 
 **What it does:**
+
 1. On mount: check if token exists in SecureStore. If yes → `router.replace('/(tabs)')`
 2. Show "Login with 42" button
 3. On tap: open 42's auth page in browser
@@ -88,11 +70,12 @@ The login screen. Replaces the current placeholder.
 8. Navigate to `/(tabs)`
 
 **Imports you need:**
+
 ```tsx
-import * as AuthSession from 'expo-auth-session';
-import * as WebBrowser from 'expo-web-browser';
-import * as SecureStore from 'expo-secure-store';
-import { useRouter } from 'expo-router';
+import * as AuthSession from "expo-auth-session";
+import * as WebBrowser from "expo-web-browser";
+import * as SecureStore from "expo-secure-store";
+import { useRouter } from "expo-router";
 ```
 
 **The auth request setup:**
@@ -101,34 +84,36 @@ import { useRouter } from 'expo-router';
 
 ```tsx
 const discovery = {
-  authorizationEndpoint: 'https://api.intra.42.fr/oauth/authorize',
-  tokenEndpoint: 'https://api.intra.42.fr/oauth/token',
+  authorizationEndpoint: "https://api.intra.42.fr/oauth/authorize",
+  tokenEndpoint: "https://api.intra.42.fr/oauth/token",
 };
 ```
 
 Build the request with `useAuthRequest`:
+
 ```tsx
 const [request, response, promptAsync] = AuthSession.useAuthRequest(
   {
     clientId: process.env.EXPO_PUBLIC_42_CLIENT_ID!,
     clientSecret: process.env.EXPO_PUBLIC_42_CLIENT_SECRET!,
     redirectUri: AuthSession.makeRedirectUri({
-      scheme: 'swifty-companion',
-      path: 'oauth',
+      scheme: "swifty-companion",
+      path: "oauth",
     }),
-    scopes: ['public', 'projects'],
+    scopes: ["public", "projects"],
     // usePKCE: false,  // try without this first; if 42 rejects, uncomment
   },
-  discovery
+  discovery,
 );
 ```
 
 **Handle the response:**
 
 `useEffect` watching `response`:
+
 ```tsx
 useEffect(() => {
-  if (response?.type === 'success') {
+  if (response?.type === "success") {
     const { code } = response.params;
     // exchange code for token
     exchangeCode(code);
@@ -137,6 +122,7 @@ useEffect(() => {
 ```
 
 **Exchange code:**
+
 ```tsx
 async function exchangeCode(code: string) {
   try {
@@ -146,11 +132,11 @@ async function exchangeCode(code: string) {
         clientId: process.env.EXPO_PUBLIC_42_CLIENT_ID!,
         clientSecret: process.env.EXPO_PUBLIC_42_CLIENT_SECRET!,
         redirectUri: AuthSession.makeRedirectUri({
-          scheme: 'swifty-companion',
-          path: 'oauth',
+          scheme: "swifty-companion",
+          path: "oauth",
         }),
       },
-      discovery
+      discovery,
     );
     // tokenResponse.accessToken, tokenResponse.expiresIn
     // Save to SecureStore
@@ -162,6 +148,7 @@ async function exchangeCode(code: string) {
 ```
 
 **Key gotchas:**
+
 - `WebBrowser.maybeCompleteAuthSession()` — call at top of component (needed for web, no-op on native, but harmless)
 - `redirectUri` MUST match what's registered on 42's OAuth app: `swifty-companion://oauth`
 - `makeRedirectUri({ scheme: 'swifty-companion', path: 'oauth' })` produces `swifty-companion://oauth` in a dev build. Verify by logging it.
@@ -185,6 +172,7 @@ async function exchangeCode(code: string) {
 **Goal:** Make a real API call, see the actual JSON, build types from it.
 
 **Concepts:**
+
 - Authenticated fetch with Bearer token
 - TypeScript interfaces from real API responses
 - Error handling (401, 404, network)
@@ -192,6 +180,7 @@ async function exchangeCode(code: string) {
 ### 2.1 Create `src/services/api.ts`
 
 **Functions:**
+
 ```ts
 // Get authenticated user's profile
 fetchMe(): Promise<User>
@@ -200,19 +189,20 @@ fetchUser(login: string): Promise<User>
 ```
 
 **Pattern:**
+
 ```ts
-const API_BASE = 'https://api.intra.42.fr';
+const API_BASE = "https://api.intra.42.fr";
 
 async function authedFetch(path: string): Promise<Response> {
-  const token = await getToken();  // from auth.ts
-  if (!token) throw new Error('Not authenticated');
+  const token = await getToken(); // from auth.ts
+  if (!token) throw new Error("Not authenticated");
 
   const res = await fetch(`${API_BASE}${path}`, {
     headers: { Authorization: `Bearer ${token}` },
   });
 
-  if (res.status === 401) throw new AuthError('Token expired');
-  if (res.status === 404) throw new NotFoundError('Login not found');
+  if (res.status === 401) throw new AuthError("Token expired");
+  if (res.status === 404) throw new NotFoundError("Login not found");
   if (!res.ok) throw new ApiError(`API error: ${res.status}`);
   return res;
 }
@@ -223,11 +213,12 @@ async function authedFetch(path: string): Promise<Response> {
 **First: discover the real shape.**
 
 In `api.ts`, temporarily log the raw response:
+
 ```ts
 async function fetchMe(): Promise<User> {
-  const res = await authedFetch('/v2/users/me');
+  const res = await authedFetch("/v2/users/me");
   const data = await res.json();
-  console.log(JSON.stringify(data, null, 2));  // ← see real shape
+  console.log(JSON.stringify(data, null, 2)); // ← see real shape
   return data;
 }
 ```
@@ -235,6 +226,7 @@ async function fetchMe(): Promise<User> {
 Call it once, read the log, then build types from what you see.
 
 **Minimum types (based on docs/API.md):**
+
 ```ts
 interface User {
   login: string;
@@ -263,7 +255,7 @@ interface Skill {
 interface ProjectUser {
   final_mark: number | null;
   status: string;
-  'validated?': boolean | null;
+  "validated?": boolean | null;
   project: { name: string; slug: string };
 }
 ```
@@ -282,6 +274,7 @@ interface ProjectUser {
 **Goal:** Show your own profile in `(tabs)/index.tsx`.
 
 **Concepts:**
+
 - `useEffect` for data fetching
 - Loading / error / success states
 - `expo-image` for profile picture
@@ -291,12 +284,13 @@ interface ProjectUser {
 ### 3.1 Create shared components
 
 **`src/components/ProfileCard.tsx`** — takes a `User`, renders:
+
 - Profile picture (`expo-image`)
 - User details: login, email, level, location, wallet, correction points
 - Skills section: name + level + percentage
 - Projects section: name + final_mark + status (passed/failed/in progress)
 
-**`src/components/SkillBar.tsx`** — skill name, level number, progress bar (level / 20 * 100 = %, or whatever 42 uses)
+**`src/components/SkillBar.tsx`** — skill name, level number, progress bar (level / 20 \* 100 = %, or whatever 42 uses)
 
 **`src/components/ProjectRow.tsx`** — project name, mark, status badge
 
@@ -312,7 +306,7 @@ export default function MyProfile() {
   useEffect(() => {
     fetchMe()
       .then(setUser)
-      .catch(err => setError(err.message))
+      .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
   }, []);
 
@@ -343,8 +337,9 @@ export default function MyProfile() {
 ### 4.1 Write `search/_layout.tsx`
 
 Stack navigator so `[login].tsx` pushes on top with a back button:
+
 ```tsx
-import { Stack } from 'expo-router';
+import { Stack } from "expo-router";
 export default function SearchLayout() {
   return <Stack />;
 }
@@ -353,6 +348,7 @@ export default function SearchLayout() {
 ### 4.2 Write `search/index.tsx`
 
 TextInput for login. On submit:
+
 ```tsx
 router.push(`/search/${login}`);
 ```
@@ -380,10 +376,12 @@ router.push(`/search/${login}`);
 **Only after mandatory is 100% working.**
 
 42's OAuth2 does NOT return a `refresh_token`. So "refresh" means:
+
 - Detect token expiry before each API call
 - If expired: re-trigger the auth flow (silently if possible, or prompt user)
 
 **Approach:**
+
 - Store `expires_at` alongside token
 - In `authedFetch()`, check `isTokenValid()` first
 - If expired: throw a specific error, catch it in the UI, redirect to login
@@ -395,6 +393,7 @@ This is simpler than a full refresh flow because 42 doesn't support it.
 ## Quick Reference
 
 ### Env vars (already in .env)
+
 ```
 EXPO_PUBLIC_42_CLIENT_ID       # UID from 42 OAuth app
 EXPO_PUBLIC_42_CLIENT_SECRET   # Secret from 42 OAuth app
@@ -402,6 +401,7 @@ EXPO_PUBLIC_42_REDIRECT_URI    # swifty-companion://oauth
 ```
 
 ### API endpoints
+
 ```
 GET  /oauth/authorize          # Auth page (browser)
 POST /oauth/token              # Exchange code for token
@@ -411,12 +411,14 @@ GET  /oauth/token/info         # Check token validity
 ```
 
 ### SecureStore keys
+
 ```
 42_access_token    # The bearer token
 42_expires_at      # Timestamp (ms) when token expires
 ```
 
 ### Run commands
+
 ```sh
 npm run android       # Build & install dev client
 npm run start         # Start Metro bundler
