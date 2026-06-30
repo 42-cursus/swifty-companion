@@ -71,7 +71,9 @@ const styles = StyleSheet.create({
   tab: {
     flex: 1,
     paddingVertical: Spacing.one,
+    paddingHorizontal: Spacing.two,
     alignItems: "center",
+    justifyContent: "center",
     borderRadius: BorderRadius.small,
     backgroundColor: colors.background,
   },
