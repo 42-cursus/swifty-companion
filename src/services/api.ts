@@ -15,14 +15,14 @@ export class NotFoundError extends Error {
   }
 }
 
-export class ApiError extends Error {
+class ApiError extends Error {
   constructor(status: number) {
     super(`API error: ${status}`);
     this.name = "ApiError";
   }
 }
 
-export class NetworkError extends Error {
+class NetworkError extends Error {
   constructor(message = "Network error") {
     super(message);
     this.name = "NetworkError";
