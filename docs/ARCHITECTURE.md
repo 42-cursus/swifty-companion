@@ -1,16 +1,13 @@
 # Architecture Guide
 
-```
-src/app/
-├── _layout.tsx              # Root layout
-├── login.tsx                # Login screen (42 OAuth)
-└── (tabs)/                  # Main app after login
-    ├── _layout.tsx          # Tab bar layout
-    ├── index.tsx            # My Profile (logged-in user)
-    └── search/
-        ├── _layout.tsx      # Search stack layout
-        ├── index.tsx        # Search bar + suggestions
-        └── [login].tsx      # Searched user's profile
+```mermaid
+graph TD
+    A[src/app/_layout.tsx<br/>Root stack] --> B[login.tsx<br/>42 OAuth]
+    A --> C[tabs layout]
+    C --> D[index.tsx<br/>My Profile]
+    C --> E[search/_layout.tsx<br/>Search stack]
+    E --> F[index.tsx<br/>Search bar]
+    E --> G[login.tsx<br/>User profile]
 ```
 
 ---
@@ -20,21 +17,17 @@ src/app/
 Wraps everything in a Stack navigator. All screens stack on top of each other.
 
 **Needs:**
+
 - Import `Stack` from `expo-router`
 - Render `<Stack />`
 - (Optional later: check token on mount to redirect to login or tabs)
 
-```
-login.tsx ──router.replace──→ (tabs)/
-                                  │
-                                  ├── index.tsx (my profile)
-                                  │
-                                  └── search/
-                                        ├── index.tsx
-                                        │     (search bar)
-                                        │
-                                        └── [login].tsx
-                                              (profile)
+```mermaid
+graph LR
+    login[login.tsx] -->|router.replace| tabs[tabs]
+    tabs --> my[index.tsx<br/>My Profile]
+    tabs --> sIdx[index.tsx<br/>Search bar]
+    tabs --> sLogin[login.tsx<br/>Profile]
 ```
 
 ---
@@ -44,6 +37,7 @@ login.tsx ──router.replace──→ (tabs)/
 First thing user sees. Handles the **42 OAuth flow**.
 
 **Needs to do:**
+
 1. Show "Login with 42" button
 2. On tap → open 42's auth page (`/oauth/authorize`)
 3. User logs in on 42's page
@@ -53,6 +47,7 @@ First thing user sees. Handles the **42 OAuth flow**.
 7. Navigate to `/(tabs)` via `router.replace('/(tabs)')`
 
 **Libraries needed:**
+
 - `expo-auth-session` — `useAuthRequest`, `exchangeCodeAsync`, `makeRedirectUri`
 - `expo-web-browser` — `WebBrowser.maybeCompleteAuthSession()`
 - `expo-secure-store` — `setItemAsync` / `getItemAsync`
@@ -67,6 +62,7 @@ First thing user sees. Handles the **42 OAuth flow**.
 Creates a bottom tab navigator.
 
 **Needs:**
+
 - Import `Tabs` from `expo-router`
 - Register `index` as first tab (title: "My Profile")
 - Register `search` as second tab (title: "Search")
@@ -79,6 +75,7 @@ Creates a bottom tab navigator.
 First tab. Shows the **logged-in user's own profile**.
 
 **Needs to do:**
+
 1. Get the stored access token from SecureStore
 2. Fetch the logged-in user's data:
    - Call `GET /oauth/token/info` to get `resource_owner_id`
@@ -94,6 +91,7 @@ First tab. Shows the **logged-in user's own profile**.
 Second tab. User types a 42 login, gets suggestions, taps to view profile.
 
 **Needs to do:**
+
 1. `TextInput` for login
 2. On submit → `router.push('/search/' + login)`
 3. (Optional) Fetch user suggestions as user types
@@ -105,6 +103,7 @@ Second tab. User types a 42 login, gets suggestions, taps to view profile.
 Wraps the search tab in a Stack so that navigating to `[login].tsx` shows a back button.
 
 **Needs:**
+
 - Import `Stack` from `expo-router`
 - Render `<Stack>` — `[login].tsx` pushes on top of `search/index.tsx`
 
@@ -115,6 +114,7 @@ Wraps the search tab in a Stack so that navigating to `[login].tsx` shows a back
 Displays the fetched 42 user profile. The second "view" the subject requires.
 
 **Needs to do:**
+
 1. Read `login` param from route: `const { login } = useLocalSearchParams()`
 2. Fetch `GET /v2/users/:login` with the stored access token
 3. Display:
@@ -128,26 +128,33 @@ Displays the fetched 42 user profile. The second "view" the subject requires.
 
 ## Data flow summary
 
-```
-SecureStore
-    │
-    ▼
-login.tsx ──GET token?──→ if exists ──→ router.replace('/(tabs)')
-    │                                    │
-    │                    ┌───────────────┼───────────────┐
-    │                    ▼               ▼               ▼
-    │              index.tsx        search/           search/
-    │            (my profile)      index.tsx        [login].tsx
-    │                    │            (search bar)    (profile)
-    │                    │               │               │
-    │                    ▼               ▼               ▼
-    │              GET token/info   router.push     GET /v2/users/:login
-    │              → resource_id   '/search/:login'
-    │              GET /v2/users/id
-    ▼
-POST /oauth/token
-(returns access_token)
-    │
-    ▼
-SecureStore.store
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant L as login.tsx
+    participant SS as SecureStore
+    participant API as 42 API
+    participant T as (tabs)
+
+    L->>SS: get access_token
+    alt token exists
+        SS-->>L: token found
+        L->>T: router.replace()
+        T->>API: GET /v2/me
+        API-->>T: user data
+    else no token
+        SS-->>L: null
+        L->>API: POST /oauth/token
+        API-->>L: access_token
+        L->>SS: store token
+        L->>T: router.replace()
+        T->>API: GET /v2/me
+        API-->>T: user data
+    end
+
+    Note over T,API: Search flow
+    T->>T: router.push(/search/login)
+    T->>API: GET /v2/users/:login
+    API-->>T: user data
+    T-->>U: display profile view
 ```
