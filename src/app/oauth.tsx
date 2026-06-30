@@ -28,7 +28,6 @@ export default function OAuthCallback() {
     }
     (async () => {
       try {
-        console.log("[oauth] exchanging code:", code.slice(0, 8) + "…");
         const tokenRes = await AuthSession.exchangeCodeAsync(
           {
             code,
@@ -41,9 +40,7 @@ export default function OAuthCallback() {
         if (!tokenRes.accessToken) throw new Error("No access token returned");
         const expiresAt = Date.now() + (tokenRes.expiresIn ?? 7200) * 1000;
         await signIn(tokenRes.accessToken, expiresAt);
-        console.log("[oauth] signed in, Protected redirect triggers");
       } catch (err) {
-        console.log("[oauth] exchange failed:", err);
         setError(err instanceof Error ? err.message : "Token exchange failed");
       }
     })();

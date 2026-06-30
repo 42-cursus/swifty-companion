@@ -22,7 +22,6 @@ const authUrl =
 
 export default function Login() {
   const handleLogin = () => {
-    console.log("[login] opening browser:", authUrl.slice(0, 50) + "…");
     WebBrowser.openBrowserAsync(authUrl);
   };
 

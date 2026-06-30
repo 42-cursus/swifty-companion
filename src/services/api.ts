@@ -48,7 +48,6 @@ async function authedFetch(path: string, token: string): Promise<Response> {
 export async function fetchMe(token: string): Promise<User> {
   const res = await authedFetch(`/v2/me`, token);
   const data = await res.json();
-  console.log("[api] fetchMe response:", JSON.stringify(data, null, 2));
   return data as User;
 }
 
