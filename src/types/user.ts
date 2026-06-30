@@ -67,4 +67,10 @@ export interface User {
   "active?": boolean;
   cursus_users: CursusUser[];
   projects_users: ProjectUser[];
+  campus: {
+    id: number;
+    name: string;
+    city: string | null;
+    country: string | null;
+  }[];
 }

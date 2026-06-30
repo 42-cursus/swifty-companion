@@ -19,6 +19,22 @@ export function Profile({ user }: { user: User }) {
       <ProfileHeader user={user} />
 
       <Section title="Details">
+        <DetailRow
+          label="Campus"
+          value={
+            user.campus[0]
+              ? `${user.campus[0].name}, ${user.campus[0].country ?? ""}`
+              : "unknown"
+          }
+        />
+        <DetailRow
+          label="Promo"
+          value={
+            user.pool_month && user.pool_year
+              ? `${user.pool_month.charAt(0).toUpperCase() + user.pool_month.slice(1)} ${user.pool_year}`
+              : "unknown"
+          }
+        />
         <DetailRow label="Email" value={user.email} />
         <DetailRow label="Location" value={user.location ?? "unavailable"} />
         <DetailRow label="Wallet" value={`${user.wallet} ₳`} />
