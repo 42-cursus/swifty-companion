@@ -105,9 +105,8 @@ src/
 
 ## Screenshots
 
-|                                         |                                               |
-| --------------------------------------- | --------------------------------------------- |
 | ![Homepage](screenshots/homepage.png)   | ![My Profile](screenshots/my-profile.png)     |
+| --------------------------------------- | --------------------------------------------- |
 | ![My Skills](screenshots/my-skills.png) | ![My Projects](screenshots/my-projects.png)   |
 | ![Search](screenshots/search.png)       | ![User Profile](screenshots/user-profile.png) |
 
