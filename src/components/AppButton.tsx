@@ -78,11 +78,7 @@ export function AppButton({
             tintColor={iconColor}
           />
         </View>
-      ) : (
-        <View style={styles.iconBox}>
-          <Text style={styles.iconText}>42</Text>
-        </View>
-      )}
+      ) : null}
       <Text style={[styles.label, v.label]}>{label}</Text>
     </Pressable>
   );
