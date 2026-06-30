@@ -78,6 +78,7 @@ src/
 ## Getting Started
 
 1. **Clone and install dependencies:**
+
    ```bash
    git clone <repo-url>
    cd 42-swifty-companion
@@ -85,12 +86,15 @@ src/
    ```
 
 2. **Configure environment variables:**
+
    ```bash
    cp .env.example .env
    ```
+
    Fill in your 42 API `UID` and `SECRET` in `.env`.
 
 3. **Start the dev server:**
+
    ```bash
    npx expo start
    ```
@@ -98,6 +102,14 @@ src/
 4. **Run on a device:**
    - Scan the QR code with Expo Go, or
    - Press `a` for Android emulator, `i` for iOS simulator.
+
+## Screenshots
+
+|                                         |                                               |
+| --------------------------------------- | --------------------------------------------- |
+| ![Homepage](screenshots/homepage.png)   | ![My Profile](screenshots/my-profile.png)     |
+| ![My Skills](screenshots/my-skills.png) | ![My Projects](screenshots/my-projects.png)   |
+| ![Search](screenshots/search.png)       | ![User Profile](screenshots/user-profile.png) |
 
 ## Documentation
 
