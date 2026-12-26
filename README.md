@@ -1,14 +1,8 @@
-# Swifty Companion (42 Mobile)
+# swifty-companion
 
-![42 School](https://img.shields.io/badge/School%20project-000000?style=for-the-badge&logo=42&logoColor=white)
-![Mobile](https://img.shields.io/badge/Android-34C759?style=for-the-badge&logo=android&logoColor=white)
-![Expo](https://img.shields.io/badge/Expo-000020?style=for-the-badge&logo=expo&logoColor=white)
+> Mobile app that logs in with 42 OAuth2 and displays 42 student profiles.
 
-![React Native](https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![42 API](https://img.shields.io/badge/42_API-000000?style=for-the-badge&logo=42&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
-
-> 42 School project: a mobile app that authenticates via 42 OAuth2 and displays 42 user profiles — showing user details, skills, and projects.
+42 school project (cursus).
 
 ## Overview
 
@@ -17,7 +11,7 @@ Swifty Companion is a React Native (Expo) application that consumes the 42 API t
 - **Subject:** `en.subject.pdf` in the project root.
 - **Deliverables:** Full Expo/React Native mobile project with OAuth2 authentication, profile display (user details, skills, projects), and error handling.
 
-## Tech Stack
+### Tech Stack
 
 | Component     | Technology                        |
 | ------------- | --------------------------------- |
@@ -67,7 +61,9 @@ src/
 └── ctx.tsx                 # React context for auth state
 ```
 
-## Requirements
+## Build / Setup
+
+### Requirements
 
 - Node.js >= 18
 - npm >= 11
@@ -75,13 +71,13 @@ src/
 - 42 API credentials (register an app at https://profile.intra.42.fr/oauth/applications)
 - Android emulator / iOS simulator / physical device with Expo Go or development build
 
-## Getting Started
+### Getting Started
 
 1. **Clone and install dependencies:**
 
    ```bash
-   git clone <repo-url>
-   cd 42-swifty-companion
+   git clone https://github.com/42-cursus/swifty-companion.git
+   cd swifty-companion
    npm install
    ```
 
@@ -92,6 +88,8 @@ src/
    ```
 
    Fill in your 42 API `UID` and `SECRET` in `.env`.
+
+## Usage
 
 3. **Start the dev server:**
 
